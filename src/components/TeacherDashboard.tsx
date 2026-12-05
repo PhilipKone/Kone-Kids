@@ -134,7 +134,7 @@ export default function TeacherDashboard() {
     if (!auth || !(auth as any).app) {
       setCurrentUser({
         uid: 'mock_teacher_id',
-        email: 'tutor@koneacademy.io',
+        email: 'tutor@codkon.com',
         displayName: 'Kone Instructor',
       } as any);
       setIsApproved(true);
@@ -623,7 +623,7 @@ export default function TeacherDashboard() {
                 required
                 value={authEmail}
                 onChange={(e) => setAuthEmail(e.target.value)}
-                placeholder="teacher@koneacademy.io"
+                placeholder="teacher@codkon.com"
                 style={{
                   width: '100%',
                   padding: '0.75rem 1rem',
