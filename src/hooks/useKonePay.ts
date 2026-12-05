@@ -1,23 +1,6 @@
 import { useState, useCallback } from 'react';
-import { db } from '../firebase/config';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 
-const PAYSTACK_PUBLIC_KEY = import.meta.env.VITE_PAYSTACK_PUBLIC_KEY || 'pk_test_placeholder';
-
-const loadPaystack = () => {
-  return new Promise<any>((resolve) => {
-    if ((window as any).PaystackPop) { 
-      resolve((window as any).PaystackPop); 
-      return; 
-    }
-    const script = document.createElement('script');
-    script.src = 'https://js.paystack.co/v2/inline.js';
-    script.onload = () => resolve((window as any).PaystackPop);
-    document.head.appendChild(script);
-  });
-};
-
-const generateTransactionId = () => `KKP-${Date.now()}-${Math.random().toString(36).substr(2, 6).toUpperCase()}`;
+const KONE_PAY_URL = 'https://pay.codkon.com/';
 
 interface PaystackOptions {
   email: string;
@@ -31,57 +14,29 @@ interface PaystackOptions {
 export function useKonePay() {
   const [isProcessing, setIsProcessing] = useState(false);
 
-  const initiatePayment = useCallback(async ({ email, phone, amountGHS, coinPackageName, onSuccess, onClose }: PaystackOptions) => {
+  const initiatePayment = useCallback(({
+    email,
+    phone,
+    amountGHS,
+    coinPackageName,
+    onClose
+  }: PaystackOptions) => {
     setIsProcessing(true);
     try {
-      const PaystackPop = await loadPaystack();
-      const txRef = generateTransactionId();
-
-      const handler = PaystackPop.setup({
-        key: PAYSTACK_PUBLIC_KEY,
-        email: email,
-        amount: amountGHS * 100, // Paystack expects pesewas/kobo
-        currency: 'GHS',
-        ref: txRef,
-        metadata: {
-          custom_fields: [
-            { display_name: 'Phone', variable_name: 'phone', value: phone },
-            { display_name: 'Package', variable_name: 'package', value: coinPackageName },
-            { display_name: 'App', variable_name: 'app', value: 'Kone Kids' },
-          ],
-        },
-        callback: async (response: any) => {
-          // Log to Firestore
-          try {
-            await addDoc(collection(db, 'kone_kids_purchases'), {
-              transactionId: response.reference,
-              email: email,
-              phone: phone,
-              package: coinPackageName,
-              amountGHS: amountGHS,
-              method: 'Card/MoMo',
-              status: 'success',
-              paystackRef: response.reference,
-              createdAt: serverTimestamp(),
-            });
-          } catch (err) {
-            console.error('Firestore log error:', err);
-          }
-          
-          setIsProcessing(false);
-          onSuccess(response.reference);
-        },
-        onClose: () => {
-          setIsProcessing(false);
-          onClose();
-        },
+      const params = new URLSearchParams({
+        division: 'Kone Kids',
+        service: coinPackageName || 'Kone Kids Package',
+        amount: String(amountGHS),
+        email: email || '',
+        phone: phone || '',
+        returnUrl: `${window.location.origin}/`
       });
 
-      handler.openIframe();
+      window.location.assign(`${KONE_PAY_URL}?${params.toString()}`);
     } catch (err) {
-      console.error('Paystack error:', err);
+      console.error('Kone Pay redirect error:', err);
       setIsProcessing(false);
-      alert('Payment system failed to load. Please check your connection.');
+      alert('Unable to open Kone Pay checkout. Please try again.');
       onClose();
     }
   }, []);
