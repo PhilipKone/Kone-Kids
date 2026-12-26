@@ -258,6 +258,8 @@ const KidsIDE: React.FC<KidsIDEProps> = ({ standalone: propStandalone }) => {
   const { user, unlockBadge, completeMission, completedMissions, hasCompletedOnboarding, completeOnboarding, dialect, setDialect } = useGamification();
   const mission = CODING_MISSIONS.find(m => m.id === missionId);
   const isMissionCompleted = completedMissions.includes(missionId || '');
+  const isBeginnerMission = missionId === 'm1_hello' || mission?.difficulty === 'beginner';
+  const [showAdvancedTools, setShowAdvancedTools] = useState(!isBeginnerMission);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [showShop, setShowShop] = useState(false);
 
@@ -301,7 +303,7 @@ const KidsIDE: React.FC<KidsIDEProps> = ({ standalone: propStandalone }) => {
   }, []);
 
   useEffect(() => {
-    if ((editorModeTab === 'code' || editorModeTab === 'split') && workspace.current) {
+    if ((editorModeTab === 'code' || showAdvancedTools && editorModeTab === 'split') && workspace.current) {
       setTimeout(() => {
         if (workspace.current) Blockly.svgResize(workspace.current);
       }, 50);
@@ -2094,7 +2096,7 @@ const KidsIDE: React.FC<KidsIDEProps> = ({ standalone: propStandalone }) => {
                 <span style={{display:"inline-flex",alignItems:"center",gap:"0.35rem"}}><SparkleStarIcon size={15} className="playful-svg-icon"/>Examples</span>
               </button>
 
-              <button
+              {showAdvancedTools && (<button
                 type="button"
                 onClick={() => setShowExtensionsModal(true)}
                 title="Explore Scratch, Code.org & STEM Extensions"
@@ -2115,7 +2117,7 @@ const KidsIDE: React.FC<KidsIDEProps> = ({ standalone: propStandalone }) => {
                 }}
               >
                 <span style={{display:"inline-flex",alignItems:"center",gap:"0.35rem"}}><RocketLaunchIcon size={16} className="playful-svg-icon"/>Extensions</span>
-              </button>
+              </button>)}
 
               <button
                 type="button"
@@ -2287,12 +2289,12 @@ const KidsIDE: React.FC<KidsIDEProps> = ({ standalone: propStandalone }) => {
                     <span style={{display:"inline-flex",alignItems:"center",gap:"0.45rem"}}><SparkleStarIcon size={16}/>Starter Examples</span>
                   </button>
 
-                  <button
+                  {showAdvancedTools && (<button
                     onClick={() => { setShowExtensionsModal(true); setShowMobileMore(false); }}
                     style={{ background: 'rgba(14, 165, 233, 0.1)', border: 'none', color: '#0ea5e9', padding: '0.35rem 0.5rem', borderRadius: '7px', fontWeight: 800, fontSize: '0.72rem', display: 'flex', alignItems: 'center', gap: '0.35rem', cursor: 'pointer', textAlign: 'left' }}
                   >
                     <span style={{display:"inline-flex",alignItems:"center",gap:"0.45rem"}}><RocketLaunchIcon size={16}/>STEM Extensions</span>
-                  </button>
+                  </button>)}
 
                   <button
                     onClick={() => { setShowShareModal(true); setShowMobileMore(false); }}
@@ -2496,9 +2498,9 @@ const KidsIDE: React.FC<KidsIDEProps> = ({ standalone: propStandalone }) => {
                   padding: '0.42rem 0.95rem',
                   borderRadius: '12px 12px 0 0',
                   border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #cbd5e1',
-                  borderBottom: editorModeTab === 'split' ? 'none' : (isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #cbd5e1'),
-                  background: editorModeTab === 'split' ? (isDark ? '#0b0e14' : '#ffffff') : (isDark ? 'rgba(15,23,42,0.6)' : '#e2e8f0'),
-                  color: editorModeTab === 'split' ? '#0ea5e9' : (isDark ? '#94a3b8' : '#64748b'),
+                  borderBottom: showAdvancedTools && editorModeTab === 'split' ? 'none' : (isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #cbd5e1'),
+                  background: showAdvancedTools && editorModeTab === 'split' ? (isDark ? '#0b0e14' : '#ffffff') : (isDark ? 'rgba(15,23,42,0.6)' : '#e2e8f0'),
+                  color: showAdvancedTools && editorModeTab === 'split' ? '#0ea5e9' : (isDark ? '#94a3b8' : '#64748b'),
                   fontWeight: 800,
                   fontSize: '0.82rem',
                   cursor: 'pointer',
@@ -2519,9 +2521,9 @@ const KidsIDE: React.FC<KidsIDEProps> = ({ standalone: propStandalone }) => {
                   padding: '0.42rem 0.95rem',
                   borderRadius: '12px 12px 0 0',
                   border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #cbd5e1',
-                  borderBottom: editorModeTab === 'python' ? 'none' : (isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #cbd5e1'),
-                  background: editorModeTab === 'python' ? (isDark ? '#0b0e14' : '#ffffff') : (isDark ? 'rgba(15,23,42,0.6)' : '#e2e8f0'),
-                  color: editorModeTab === 'python' ? '#38bdf8' : (isDark ? '#94a3b8' : '#64748b'),
+                  borderBottom: showAdvancedTools && editorModeTab === 'python' ? 'none' : (isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #cbd5e1'),
+                  background: showAdvancedTools && editorModeTab === 'python' ? (isDark ? '#0b0e14' : '#ffffff') : (isDark ? 'rgba(15,23,42,0.6)' : '#e2e8f0'),
+                  color: showAdvancedTools && editorModeTab === 'python' ? '#38bdf8' : (isDark ? '#94a3b8' : '#64748b'),
                   fontWeight: 800,
                   fontSize: '0.82rem',
                   cursor: 'pointer',
@@ -2542,9 +2544,9 @@ const KidsIDE: React.FC<KidsIDEProps> = ({ standalone: propStandalone }) => {
                   padding: '0.42rem 0.95rem',
                   borderRadius: '12px 12px 0 0',
                   border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #cbd5e1',
-                  borderBottom: editorModeTab === 'javascript' ? 'none' : (isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #cbd5e1'),
-                  background: editorModeTab === 'javascript' ? (isDark ? '#0b0e14' : '#ffffff') : (isDark ? 'rgba(15,23,42,0.6)' : '#e2e8f0'),
-                  color: editorModeTab === 'javascript' ? '#f59e0b' : (isDark ? '#94a3b8' : '#64748b'),
+                  borderBottom: showAdvancedTools && editorModeTab === 'javascript' ? 'none' : (isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #cbd5e1'),
+                  background: showAdvancedTools && editorModeTab === 'javascript' ? (isDark ? '#0b0e14' : '#ffffff') : (isDark ? 'rgba(15,23,42,0.6)' : '#e2e8f0'),
+                  color: showAdvancedTools && editorModeTab === 'javascript' ? '#f59e0b' : (isDark ? '#94a3b8' : '#64748b'),
                   fontWeight: 800,
                   fontSize: '0.82rem',
                   cursor: 'pointer',
@@ -2622,18 +2624,18 @@ const KidsIDE: React.FC<KidsIDEProps> = ({ standalone: propStandalone }) => {
               onDrop={handleFileDrop}
               style={{
                 height: '100%',
-                flex: editorModeTab === 'split' ? '1 1 50%' : '1 1 100%',
-                width: editorModeTab === 'split' ? '50%' : '100%',
+                flex: showAdvancedTools && editorModeTab === 'split' ? '1 1 50%' : '1 1 100%',
+                width: showAdvancedTools && editorModeTab === 'split' ? '50%' : '100%',
                 minWidth: 0,
                 borderRadius: '0 20px 20px 20px',
                 overflow: 'hidden',
                 border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #cbd5e1',
                 background: isDark ? '#0b0e14' : '#ffffff',
-                display: (editorModeTab === 'code' || editorModeTab === 'split') ? 'block' : 'none'
+                display: (editorModeTab === 'code' || showAdvancedTools && editorModeTab === 'split') ? 'block' : 'none'
               }}
             />
 
-            {editorModeTab === 'split' && (
+            {showAdvancedTools && editorModeTab === 'split' && (
               <div style={{ flex: '1 1 50%', width: '50%', height: '100%', minWidth: 0, overflow: 'hidden' }}>
                 <CodeInspector
                   pythonCode={pythonCode}
@@ -2645,14 +2647,14 @@ const KidsIDE: React.FC<KidsIDEProps> = ({ standalone: propStandalone }) => {
               </div>
             )}
 
-            {(editorModeTab === 'python' || editorModeTab === 'javascript') && (
+            {(showAdvancedTools && editorModeTab === 'python' || showAdvancedTools && editorModeTab === 'javascript') && (
               <div style={{ width: '100%', height: '100%', minWidth: 0 }}>
                 <CodeInspector
                   pythonCode={pythonCode}
                   javascriptCode={javascriptCode}
                   isDark={isDark}
                   isMobile={isMobile}
-                  initialLanguage={editorModeTab === 'python' ? 'python' : 'javascript'}
+                  initialLanguage={showAdvancedTools && editorModeTab === 'python' ? 'python' : 'javascript'}
                 />
               </div>
             )}
@@ -2670,7 +2672,7 @@ const KidsIDE: React.FC<KidsIDEProps> = ({ standalone: propStandalone }) => {
             )}
 
             {/* Quick Workspace Controls Bar */}
-            {(editorModeTab === 'code' || editorModeTab === 'split') && (
+            {(editorModeTab === 'code' || showAdvancedTools && editorModeTab === 'split') && (
               <div style={{
                 position: 'absolute',
                 top: isMobile ? '4px' : '12px',
