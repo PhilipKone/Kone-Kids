@@ -2491,6 +2491,7 @@ const KidsIDE: React.FC<KidsIDEProps> = ({ standalone: propStandalone }) => {
                 <span>Blocks</span>
               </button>
 
+              {showAdvancedTools && (
               <button
                 type="button"
                 onClick={() => setEditorModeTab('split')}
@@ -2513,7 +2514,9 @@ const KidsIDE: React.FC<KidsIDEProps> = ({ standalone: propStandalone }) => {
                 <Columns size={15} />
                 <span>Split View</span>
               </button>
+              )}
 
+              {showAdvancedTools && (
               <button
                 type="button"
                 onClick={() => setEditorModeTab('python')}
@@ -2536,7 +2539,9 @@ const KidsIDE: React.FC<KidsIDEProps> = ({ standalone: propStandalone }) => {
                 <PythonIcon />
                 <span>Python</span>
               </button>
+              )}
 
+              {showAdvancedTools && (
               <button
                 type="button"
                 onClick={() => setEditorModeTab('javascript')}
@@ -2559,6 +2564,7 @@ const KidsIDE: React.FC<KidsIDEProps> = ({ standalone: propStandalone }) => {
                 <JavaScriptIcon />
                 <span>JavaScript</span>
               </button>
+              )}
 
               <button
                 type="button"
