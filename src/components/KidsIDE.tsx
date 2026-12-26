@@ -981,6 +981,7 @@ const KidsIDE: React.FC<KidsIDEProps> = ({ standalone: propStandalone }) => {
       const ws = Blockly.inject(blocklyDiv.current, {
         toolbox: { kind: 'categoryToolbox', contents: toolboxContents },
         theme: isDark ? KoneDark : KoneLight,
+        media: '/blockly/media/',
         trashcan: true,
         renderer: 'zelos',
         zoom: {
