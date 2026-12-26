@@ -186,8 +186,9 @@ const OnboardingTour: React.FC<OnboardingTourProps> = ({ currentStep, onNext, on
       {/* Mascot + speech bubble — always has pointer events */}
       <div style={{
         position: 'absolute',
-        left: `${step.mascotPos.x}%`,
-        top: `${step.mascotPos.y}%`,
+        left: isMobile ? '50%' : `\%`,
+        top: isMobile ? '54%' : `\%`,
+        maxWidth: 'calc(100vw - 24px)',
         transform: 'translate(-50%, -50%)',
         transition: 'left 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.8s cubic-bezier(0.34, 1.56, 0.64, 1)',
         display: 'flex',

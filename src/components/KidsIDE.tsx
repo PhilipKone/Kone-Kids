@@ -3286,7 +3286,7 @@ const KidsIDE: React.FC<KidsIDEProps> = ({ standalone: propStandalone }) => {
         </div>
       </div>
 
-      {onboardingStep !== -1 && (
+      {onboardingStep !== -1 && hasStartedMission && (
         <OnboardingTour
           currentStep={onboardingStep}
           onNext={() => setOnboardingStep(prev => prev + 1)}
