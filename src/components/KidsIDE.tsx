@@ -2182,7 +2182,6 @@ const KidsIDE: React.FC<KidsIDEProps> = ({ standalone: propStandalone }) => {
               title="Switch to JavaScript (ES6)"
             >
               <JavaScriptIcon />
-              {!isMobile && <span>JS</span>}
             </button>
             <button
               type="button"
@@ -2205,7 +2204,6 @@ const KidsIDE: React.FC<KidsIDEProps> = ({ standalone: propStandalone }) => {
               title="Switch to Python 3"
             >
               <PythonIcon />
-              {!isMobile && <span>PY</span>}
             </button>
           </div>
 
@@ -2538,7 +2536,6 @@ const KidsIDE: React.FC<KidsIDEProps> = ({ standalone: propStandalone }) => {
                 }}
               >
                 <PythonIcon />
-                <span>Python</span>
               </button>
               )}
 
@@ -2563,7 +2560,6 @@ const KidsIDE: React.FC<KidsIDEProps> = ({ standalone: propStandalone }) => {
                 }}
               >
                 <JavaScriptIcon />
-                <span>JavaScript</span>
               </button>
               )}
 
