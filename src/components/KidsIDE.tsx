@@ -258,7 +258,7 @@ const KidsIDE: React.FC<KidsIDEProps> = ({ standalone: propStandalone }) => {
   const { user, unlockBadge, completeMission, completedMissions, hasCompletedOnboarding, completeOnboarding, dialect, setDialect } = useGamification();
   const mission = CODING_MISSIONS.find(m => m.id === missionId);
   const isMissionCompleted = completedMissions.includes(missionId || '');
-  const isBeginnerMission = missionId === 'm1_hello' || mission?.difficulty === 'beginner';
+  const isBeginnerMission = missionId === 'm1_hello' || mission?.difficulty === 'easy';
   const [showAdvancedTools, setShowAdvancedTools] = useState(!isBeginnerMission);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [showShop, setShowShop] = useState(false);
