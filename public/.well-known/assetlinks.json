@@ -1,11 +1,11 @@
-[
+﻿[
   {
     "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
-      "package_name": "io.koneacademy.app",
+      "package_name": "com.codkon.kids.twa",
       "sha256_cert_fingerprints": [
-        "YOUR_ANDROID_APP_SHA256_FINGERPRINT"
+        "56:06:D6:43:FE:F0:61:B2:4D:AC:61:00:06:EE:C0:E2:4A:41:6F:A2:EA:85:59:B3:24:CF:0B:00:89:9C:E0:C6"
       ]
     }
   }
