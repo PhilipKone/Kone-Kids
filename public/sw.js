@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kone-kids-cache-v4';
+const CACHE_NAME = 'kone-kids-cache-v5';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -51,12 +51,19 @@ self.addEventListener('fetch', event => {
         }
         return response;
       })
-      .catch(() => {
+      .catch(async () => {
         return caches.match(event.request).then(cachedResponse => {
           if (cachedResponse) return cachedResponse;
           // Fallback to SPA shell when navigating HTML pages offline
-          if (event.request.headers.get('accept')?.includes('text/html')) {
-            return caches.match('/') || caches.match('/index.html');
+          if (event.request.mode === 'navigate' || event.request.headers.get('accept')?.includes('text/html')) {
+            const shell =
+              (await caches.match('/index.html', { ignoreSearch: true })) ||
+              (await caches.match('/', { ignoreSearch: true }));
+            if (shell) return shell;
+            return new Response('Offline — reconnect to load Kone Kids.', {
+              status: 503,
+              headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+            });
           }
         });
       })
