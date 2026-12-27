@@ -254,7 +254,7 @@ const KidsIDE: React.FC<KidsIDEProps> = ({ standalone: propStandalone }) => {
   const { missionId } = useParams<{ missionId: string }>();
   const navigate = useNavigate();
   const location = useLocation();
-  const isStandalone = propStandalone || location.pathname === '/studio' || location.pathname === '/editor' || location.pathname === '/playground' || new URLSearchParams(location.search).get('standalone') === 'true';
+  const isStandalone = propStandalone || location.pathname === '/studio' || location.pathname === '/editor' || location.pathname === '/playground' || location.pathname === '/ide' || new URLSearchParams(location.search).get('standalone') === 'true';
   const { user, unlockBadge, completeMission, completedMissions, hasCompletedOnboarding, completeOnboarding, dialect, setDialect } = useGamification();
   const mission = CODING_MISSIONS.find(m => m.id === missionId);
   const isMissionCompleted = completedMissions.includes(missionId || '');
