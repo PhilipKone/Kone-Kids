@@ -1249,7 +1249,6 @@ function AppContent() {
             <Route path="/studio" element={<KidsIDE standalone={true} />} />
             <Route path="/editor" element={<KidsIDE standalone={true} />} />
             <Route path="/playground" element={<KidsIDE standalone={true} />} />
-            <Route path="/ide" element={<KidsIDE standalone={true} />} />
             {/* ... other routes ... */}
             <Route 
               path="/coding/mission/:missionId" 
